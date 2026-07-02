@@ -54,21 +54,7 @@ export default function APIReferencesPage() {
             The Rheole API Reference is the definitive technical catalogue of every platform capability, designed for precision, consistency and speed.
           </p>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-6">
-            {[
-              { label: "API Version", value: "2025-10-15" },
-              { label: "Latest Release", value: "v4.2.0" },
-              { label: "Reference Coverage", value: "100%" },
-              { label: "Resources", value: "25+" },
-              { label: "SDK Support", value: "5 Languages" },
-              { label: "Documentation Status", value: "Live" }
-            ].map((stat, i) => (
-              <div key={i} className="border border-white/[0.05] bg-[#0A0A0A] p-4 rounded-xl">
-                <span className="text-[11px] uppercase tracking-widest text-[#6A6A6A] font-medium block mb-1">{stat.label}</span>
-                <span className="text-[16px] text-white font-medium">{stat.value}</span>
-              </div>
-            ))}
-          </div>
+
         </ScrollReveal>
       </section>
 

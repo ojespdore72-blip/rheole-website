@@ -53,6 +53,8 @@ const getRoute = (link: string) => {
     "Research Blog": "/research/publications/research-blog",
     
     // Technology
+    "Developers": "/developers",
+    "APIs": "/rest-apis",
     "AI Architecture": "/technology/engineering/ai-architecture",
     "Spatial Computing": "/technology/engineering/spatial-computing",
     "Privacy Architecture": "/technology/engineering/privacy-architecture",

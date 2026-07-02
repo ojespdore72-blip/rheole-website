@@ -40,30 +40,8 @@ const services = [
   { name: "Storage & Media", status: "Operational", uptime: "99.999%", latency: "10ms", desc: "Blob storage and Edge CDN caching.", icon: <Database size={14} /> },
 ];
 
-const regions = [
-  { name: "North America (US East)", latency: "12ms", health: "100%", failover: "Active" },
-  { name: "North America (US West)", latency: "14ms", health: "100%", failover: "Active" },
-  { name: "Europe (Frankfurt)", latency: "18ms", health: "100%", failover: "Active" },
-  { name: "Europe (London)", latency: "15ms", health: "100%", failover: "Active" },
-  { name: "Asia Pacific (Singapore)", latency: "22ms", health: "100%", failover: "Active" },
-  { name: "Asia Pacific (Mumbai)", latency: "28ms", health: "100%", failover: "Active" },
-  { name: "Asia Pacific (Tokyo)", latency: "20ms", health: "100%", failover: "Active" },
-];
 
-const metrics = [
-  { label: "Avg API Response", value: "32ms", trend: "-2ms" },
-  { label: "Realtime Event Delivery", value: "18ms", trend: "0ms" },
-  { label: "Auth Success Rate", value: "99.999%", trend: "+0.001%" },
-  { label: "Search Latency", value: "45ms", trend: "-5ms" },
-  { label: "Concurrent Connections", value: "1.2M", trend: "+50k" },
-  { label: "Daily API Requests", value: "8.5B", trend: "+12%" },
-];
 
-const incidents = [
-  { date: "June 12, 2026", summary: "Elevated latency in Europe region.", services: ["REST APIs", "Places Engine"], impact: "API requests in Frankfurt took 150ms longer.", resolution: "45 minutes", cause: "BGP route leak at Tier-1 ISP.", prevention: "Implemented stricter RPKI validation at Edge." },
-  { date: "May 28, 2026", summary: "Realtime socket disconnects.", services: ["Realtime APIs"], impact: "1.5% of connections dropped and reconnected.", resolution: "12 minutes", cause: "Load balancer capacity limit reached during peak spike.", prevention: "Automated pre-warming protocols adjusted." },
-  { date: "April 15, 2026", summary: "Authentication degradation.", services: ["Authentication"], impact: "Token refresh failures for 0.05% of users.", resolution: "8 minutes", cause: "Database lock contention during schema migration.", prevention: "Migration scripts now require strict lock timeouts." },
-];
 
 const faqs = [
   { q: "How often is status updated?", a: "The Operational Dashboard updates globally every 30 seconds. Historical incidents are logged within 5 minutes of detection." },
@@ -188,83 +166,6 @@ function PlatformHealthSection() {
   );
 }
 
-function GlobalInfrastructureSection() {
-  return (
-    <section className="relative w-full py-[160px] px-6 md:px-12 bg-[#000000]">
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-16">
-        
-        <div className="flex flex-col gap-6 max-w-[800px]">
-          <ScrollReveal>
-            <h2 className="text-[32px] md:text-[48px] text-[#F2F2F0] font-serif-editorial font-light tracking-tight">
-              Global Infrastructure
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.1}>
-            <p className="text-[18px] text-[#8A8A8A] font-light leading-relaxed">
-              Distributed infrastructure improves absolute resilience. By running isolated compute clusters across multiple global regions, we ensure automatic failover and minimal latency for users worldwide.
-            </p>
-          </ScrollReveal>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-white/[0.1] text-[11px] uppercase tracking-widest text-[#6A6A6A] font-mono">
-                <th className="py-4 font-normal">Region</th>
-                <th className="py-4 font-normal">Edge Status</th>
-                <th className="py-4 font-normal">Latency</th>
-                <th className="py-4 font-normal">Health</th>
-                <th className="py-4 font-normal">Failover</th>
-              </tr>
-            </thead>
-            <tbody>
-              {regions.map((reg, i) => (
-                <tr key={i} className="border-b border-white/[0.05] text-[14px] text-[#F2F2F0] font-light hover:bg-white/[0.02] transition-colors">
-                  <td className="py-5 font-medium">{reg.name}</td>
-                  <td className="py-5 text-[#10B981] flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#10B981]" /> Online</td>
-                  <td className="py-5 font-mono text-[#A0A0A0]">{reg.latency}</td>
-                  <td className="py-5 font-mono text-[#A0A0A0]">{reg.health}</td>
-                  <td className="py-5 text-[#8A8A8A]">{reg.failover}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-      </div>
-    </section>
-  );
-}
-
-function LiveMetricsSection() {
-  return (
-    <section className="relative w-full py-[160px] px-6 md:px-12 bg-[#020202] border-y border-white/[0.05]">
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-16">
-        
-        <ScrollReveal>
-          <h2 className="text-[32px] md:text-[48px] text-[#F2F2F0] font-serif-editorial font-light tracking-tight">
-            Live Service Metrics
-          </h2>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05] border border-white/[0.05] rounded-[8px] overflow-hidden">
-          {metrics.map((m, i) => (
-            <ScrollReveal key={i} delay={i * 0.05} className="bg-[#050505]">
-              <div className="p-8 flex flex-col gap-4 hover:bg-white/[0.02] transition-colors cursor-default h-full">
-                <span className="text-[12px] uppercase tracking-widest text-[#6A6A6A] font-mono">{m.label}</span>
-                <div className="flex items-end gap-3">
-                  <span className="text-[32px] text-[#F2F2F0] font-serif-editorial leading-none">{m.value}</span>
-                  <span className={`text-[12px] font-mono mb-1 ${m.trend.startsWith('+') ? 'text-[#10B981]' : 'text-[#4F6EF7]'}`}>{m.trend}</span>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 function DependenciesSection() {
   const steps = [
@@ -319,47 +220,6 @@ function DependenciesSection() {
   );
 }
 
-function IncidentHistorySection() {
-  return (
-    <section className="relative w-full py-[160px] px-6 md:px-12 bg-[#020202]">
-      <div className="max-w-[1000px] mx-auto flex flex-col gap-16">
-        
-        <ScrollReveal>
-          <div className="flex flex-col gap-4">
-            <h2 className="text-[32px] md:text-[48px] text-[#F2F2F0] font-serif-editorial font-light tracking-tight">
-              Incident History
-            </h2>
-            <p className="text-[16px] text-[#8A8A8A] font-light">We do not hide historical issues. Accountability builds trust.</p>
-          </div>
-        </ScrollReveal>
-
-        <div className="flex flex-col gap-8 border-l border-white/[0.1] ml-4 md:ml-0 pl-6 md:pl-10">
-          {incidents.map((inc, i) => (
-            <ScrollReveal key={i} delay={i * 0.1}>
-              <div className="relative flex flex-col gap-6 p-8 bg-[#050505] border border-white/[0.05] rounded-[8px]">
-                <div className="absolute -left-[30px] md:-left-[46px] top-8 w-3 h-3 rounded-full bg-[#050505] border-2 border-[#4A4A4A]" />
-                
-                <div className="flex justify-between items-start flex-wrap gap-4">
-                  <h3 className="text-[20px] text-[#F2F2F0] font-medium">{inc.summary}</h3>
-                  <span className="text-[12px] font-mono text-[#A0A0A0] px-3 py-1 bg-white/[0.05] rounded">{inc.date}</span>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-[14px]">
-                  <div className="flex flex-col gap-1"><span className="text-[#6A6A6A] font-mono text-[10px] uppercase">Services Affected</span><span className="text-[#F2F2F0]">{inc.services.join(", ")}</span></div>
-                  <div className="flex flex-col gap-1"><span className="text-[#6A6A6A] font-mono text-[10px] uppercase">Resolution Time</span><span className="text-[#F2F2F0]">{inc.resolution}</span></div>
-                  <div className="flex flex-col gap-1 md:col-span-2"><span className="text-[#6A6A6A] font-mono text-[10px] uppercase">Impact</span><span className="text-[#A0A0A0] font-light">{inc.impact}</span></div>
-                  <div className="flex flex-col gap-1 md:col-span-2"><span className="text-[#6A6A6A] font-mono text-[10px] uppercase">Root Cause</span><span className="text-[#A0A0A0] font-light">{inc.cause}</span></div>
-                  <div className="flex flex-col gap-1 md:col-span-2"><span className="text-[#6A6A6A] font-mono text-[10px] uppercase">Preventive Action</span><span className="text-[#A0A0A0] font-light">{inc.prevention}</span></div>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 function OperationalPrinciplesSection() {
   return (
@@ -493,10 +353,7 @@ export default function StatusPage() {
     <div className="relative w-full bg-[#000000] text-[#F2F2F0] selection:bg-[#10B981]/20 selection:text-[#F2F2F0]">
       <HeroSection />
       <PlatformHealthSection />
-      <GlobalInfrastructureSection />
-      <LiveMetricsSection />
       <DependenciesSection />
-      <IncidentHistorySection />
       <OperationalPrinciplesSection />
       <FaqSection />
       <ComparisonSection />

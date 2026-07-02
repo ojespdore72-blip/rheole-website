@@ -355,49 +355,6 @@ function SpatialReasoningSection() {
   );
 }
 
-function LivingCitySection() {
-  return (
-    <section className="relative w-full py-[160px] px-6 md:px-12 bg-[#050505]">
-      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-        
-        <div className="flex flex-col gap-8 order-2 lg:order-1">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {["Morning", "Evening", "Weekends", "Festivals", "Rain", "Construction", "Traffic", "Communities", "Businesses"].map((item, idx) => (
-              <ScrollReveal key={idx} delay={0.1 * idx}>
-                <div className="p-4 border border-white/[0.03] rounded-[16px] bg-[#0A0A0A] text-center text-[14px] text-[#8A8A8A] tracking-wider uppercase font-medium hover:text-white hover:border-white/[0.1] transition-all">
-                  {item}
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-8 order-1 lg:order-2">
-          <SectionHeading subtitle="Editorial Chapter" title="The Living City" />
-          <ScrollReveal delay={0.2}>
-            <div className="text-[18px] text-[#8A8A8A] font-light leading-relaxed flex flex-col gap-6">
-              <p>
-                Cities are constantly changing. They breathe. They swell during morning commutes and exhale during the quiet of midnight.
-              </p>
-              <p>
-                A street that is a bustling transit corridor on a Tuesday morning transforms into a vibrant, pedestrian-only festival space on a Saturday night. A sudden rainstorm rewrites the spatial value of every outdoor plaza instantly.
-              </p>
-              <p>
-                Rheole models cities as <span className="text-[#F2F2F0] font-medium">Living Maps™</span>—continuously evolving representations of reality rather than static geographical grids. By perceiving these shifts in real-time, Spatial Intelligence ensures that the computing layer matches the reality of the physical layer.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.4}>
-            <SpatialNote category="Urban Intelligence" title="Dynamic Representation">
-              A map is a photograph of reality at a single point in time. A Living Map™ is a continuous film, capturing the rhythm, flow, and shifting character of the urban environment.
-            </SpatialNote>
-          </ScrollReveal>
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 function ScenariosSection() {
   const scenarios = [
@@ -506,7 +463,6 @@ export default function SpatialIntelligencePage() {
       <SpatialModelSection />
       <UnderstandingSpaceSection />
       <SpatialReasoningSection />
-      <LivingCitySection />
       <ScenariosSection />
       <FutureSection />
     </main>

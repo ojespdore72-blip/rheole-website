@@ -305,28 +305,6 @@ function DecisionMakingSection() {
   );
 }
 
-function LivingCitySection() {
-  return (
-    <section className="relative w-full py-[160px] px-6 md:px-12 bg-[#080808]">
-      <div className="max-w-[1000px] mx-auto flex flex-col gap-12 text-center items-center">
-        <SectionHeading subtitle="Urban Computing" title="The Living City" centered={true} />
-        
-        <ScrollReveal delay={0.2}>
-          <p className="text-[28px] md:text-[36px] text-[#F2F2F0] font-serif-editorial font-light leading-tight max-w-[800px]">
-            Cities breathe.
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.3}>
-          <p className="text-[18px] text-[#8A8A8A] font-light leading-relaxed max-w-[700px] mt-6">
-            Morning. Office hours. Lunch. Rush hour. Weekend markets. Nightlife. Rainstorms. Sporting events. Construction. School holidays. Every city changes continuously. Environmental Intelligence models these changes instead of treating cities as fixed, immutable maps.
-          </p>
-        </ScrollReveal>
-      </div>
-    </section>
-  );
-}
-
 function ScenariosSection() {
   const scenarios = [
     { title: "I'm hungry.", shift: "Normally routing to a popular distant restaurant, the system notices heavy rainfall and instead prioritises a highly-rated, structurally covered café just fifty meters away." },
@@ -486,7 +464,6 @@ export default function EnvironmentalIntelligencePage() {
       <ModelSection />
       <ChangesUsSection />
       <DecisionMakingSection />
-      <LivingCitySection />
       <ScenariosSection />
       <PrinciplesSection />
       <ConceptsSection />

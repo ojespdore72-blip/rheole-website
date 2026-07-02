@@ -169,25 +169,7 @@ function HeroSection() {
           </ScrollReveal>
         </div>
 
-        <ScrollReveal delay={0.6}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.1] border border-white/[0.1] rounded-[8px] overflow-hidden w-full">
-            {[
-              { label: "Documentation Version", value: "v2.0" },
-              { label: "Platform Version", value: "v2.1.0" },
-              { label: "Published Guides", value: "350+" },
-              { label: "Code Examples", value: "120+" },
-              { label: "SDK Coverage", value: "100%" },
-              { label: "API Coverage", value: "100%" },
-              { label: "Search", value: "Global Semantic" },
-              { label: "Last Updated", value: "Today" }
-            ].map((stat, i) => (
-              <div key={i} className="bg-[#030303] p-6 flex flex-col gap-3">
-                <span className="text-[11px] uppercase tracking-widest text-[#6A6A6A] font-mono">{stat.label}</span>
-                <span className="text-[18px] text-[#F2F2F0] font-medium font-serif-editorial">{stat.value}</span>
-              </div>
-            ))}
-          </div>
-        </ScrollReveal>
+
       </div>
     </section>
   );
