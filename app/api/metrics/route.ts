@@ -1,12 +1,22 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
+export const dynamic = 'force-dynamic';
+
+function getSupabaseClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseServiceKey) return null;
+  return createClient(supabaseUrl, supabaseServiceKey);
+}
 
 export async function GET(request: Request) {
   try {
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      return NextResponse.json({ metrics: {} }, { status: 200 });
+    }
+
     const { searchParams } = new URL(request.url);
     const keys = searchParams.get('keys'); // e.g., "Total Users,AI Requests"
 
@@ -26,7 +36,7 @@ export async function GET(request: Request) {
 
     // Format response as a simple key-value object for easy consumption
     const metrics: Record<string, any> = {};
-    data.forEach(row => {
+    data?.forEach(row => {
       metrics[row.metric_key] = {
         value: row.metric_value,
         updated_at: row.updated_at
