@@ -56,9 +56,9 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${playfair.variable} h-full antialiased scroll-smooth dark`}
+      className={`${inter.variable} ${playfair.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#080808] text-[#F2F2F0] selection:bg-[#4F6EF7]/30 selection:text-[#F2F2F0] animate-in fade-in duration-1000">
+      <body className="min-h-full flex flex-col bg-[#FFFFFF] text-[#111318] selection:bg-[#4F6EF7]/20 selection:text-[#111318] animate-in fade-in duration-700">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -77,8 +77,8 @@ export default function RootLayout({
           }}
         />
         
-        {/* Subtle top gradient glow */}
-        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#4F6EF7] rounded-full blur-[120px] opacity-[0.04] pointer-events-none -translate-y-1/2 z-0" />
+        {/* Subtle top ambient cobalt glow for light theme */}
+        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#4F6EF7] rounded-full blur-[140px] opacity-[0.035] pointer-events-none -translate-y-1/2 z-0" />
         
         <CustomCursor />
         

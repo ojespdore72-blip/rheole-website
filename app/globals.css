@@ -1,42 +1,46 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-brand-accent: #4F6EF7;
   --color-brand-accent-glow: #6E40F7;
-  --color-luxury-black: #080808;
+  --color-luxury-black: #111318;
   
-  --color-text-primary: #F2F2F0;
-  --color-text-secondary: #6A6A6A;
-  --color-text-tertiary: #3A3A3A;
+  --color-text-primary: #111318;
+  --color-text-secondary: #666B75;
+  --color-text-tertiary: #9297A1;
   
-  /* Legacy aliases to prevent utility generation failures */
-  --color-brand-blue: #080808;
-  --color-brand-gold: #4F6EF7;
-  --color-luxury-white: #F2F2F0;
+  --color-brand-gold: #C5A880;
+
+  /* Legacy aliases maintained for compatibility */
+  --color-brand-blue: #4F6EF7;
+  --color-luxury-white: #FFFFFF;
 
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-inter);
 }
 
 :root {
-  /* Enforce pure dark mode universally as per brand guidelines */
-  --background: #080808;
-  --foreground: #F2F2F0;
+  /* Premium Crystal-Clear White Design System */
+  --background: #FFFFFF;
+  --foreground: #111318;
   
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.07);
+  --color-luxury-black: #111318;
+  --color-text-primary: #111318;
+  --color-text-secondary: #666B75;
+  --color-text-tertiary: #9297A1;
+  --color-brand-accent: #4F6EF7;
+  --color-brand-accent-glow: #6E40F7;
+  --color-brand-gold: #C5A880;
   
-  /* Legacy variables for backwards compatibility with any remaining old components */
-  --color-brand-blue: #080808;
-  --color-brand-gold: #4F6EF7;
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --border-color: rgba(255, 255, 255, 0.07);
-}
-
-.dark {
-  --background: #080808;
-  --foreground: #F2F2F0;
+  --surface-secondary: #F7F8FA;
+  --surface-tertiary: #F3F5F8;
+  --surface-border: #E9EBEF;
+  
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(20, 25, 40, 0.08);
+  
+  --card-bg: #FFFFFF;
+  --border-color: #E9EBEF;
 }
 
 html, body {
@@ -46,7 +50,8 @@ html, body {
   scroll-behavior: smooth;
   margin: 0;
   padding: 0;
-  /* Reduced transition as dark mode is forced */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */

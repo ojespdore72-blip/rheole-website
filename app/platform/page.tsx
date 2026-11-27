@@ -422,7 +422,7 @@ function FutureSection() {
 
 export default function PlatformPage() {
   return (
-    <div className="relative w-full bg-[#080808] text-[#F2F2F0] selection:bg-[#4F6EF7]/30 selection:text-[#F2F2F0]">
+    <div className="relative w-full bg-white text-[#111318] selection:bg-[#4F6EF7]/20 selection:text-[#111318]">
       <IntroSection />
       <WhatIsRheoleSection />
       <FourPillarsSection />

@@ -62,11 +62,11 @@ export default function CustomCursor() {
     <>
       {/* Dot (Fast) */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-[#4F6EF7] rounded-full pointer-events-none z-[9999] mix-blend-screen"
+        className="fixed top-0 left-0 w-2 h-2 bg-[#4F6EF7] rounded-full pointer-events-none z-[9999]"
         animate={{
           x: mousePosition.x - 4,
           y: mousePosition.y - 4,
-          opacity: isHovering ? 0 : 1,
+          opacity: isHovering ? 0 : 0.85,
         }}
         transition={{
           type: "spring",
@@ -83,8 +83,8 @@ export default function CustomCursor() {
           y: mousePosition.y - (isHovering ? 16 : 4),
           width: isHovering ? 32 : 8,
           height: isHovering ? 32 : 8,
-          border: isHovering ? "1px solid rgba(79, 110, 247, 1)" : "1px solid rgba(79, 110, 247, 0)",
-          backgroundColor: isHovering ? "rgba(79, 110, 247, 0.1)" : "rgba(79, 110, 247, 0)",
+          border: isHovering ? "1.5px solid rgba(79, 110, 247, 0.75)" : "1px solid rgba(79, 110, 247, 0)",
+          backgroundColor: isHovering ? "rgba(79, 110, 247, 0.08)" : "rgba(79, 110, 247, 0)",
         }}
         transition={{
           type: "spring",

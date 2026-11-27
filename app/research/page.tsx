@@ -494,7 +494,7 @@ function ConclusionSection() {
 
 export default function ResearchPage() {
   return (
-    <div className="relative w-full bg-[#030303] text-neutral-200 selection:bg-neutral-800 selection:text-white font-sans">
+    <div className="relative w-full bg-white text-[#111318] selection:bg-[#4F6EF7]/20 selection:text-[#111318] font-sans">
       <HeroSection />
       <PhilosophySection />
       <VisionSection />

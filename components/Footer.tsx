@@ -9,7 +9,7 @@ const footerData = {
   Platform: ["Discover", "Navigation", "Connect", "Intelligence"],
   Technology: ["Developers", "APIs", "Documentation", "SDKs", "Status"],
   Research: ["Publications", "Case Studies", "AI", "Urban Computing"],
-  Company: ["About", "Manifesto", "Careers", "Contact", "Newsroom", "Brand"],
+  Company: ["About", "Founder's Letter", "Manifesto", "Careers", "Contact", "Newsroom", "Brand"],
   Trust: ["Security", "Privacy", "Trust Center", "Community Guidelines", "Terms"],
   Developers: ["GitHub", "API Reference", "SDK Downloads", "Examples", "Support"],
   Resources: ["Blog", "Help Center", "FAQ", "Roadmap", "Release Notes"],
@@ -74,6 +74,7 @@ const getRoute = (link: string) => {
     // Company
     "About Us": "/company/about/about-us",
     "About": "/company/about/about-us",
+    "Founder's Letter": "/founder-letter",
     "Manifesto": "/company/about/manifesto",
     "Mission": "/company/about/mission",
     "Careers": "/company/about/careers",
@@ -112,28 +113,28 @@ export default function Footer({ isGlobal = false }: { isGlobal?: boolean }) {
   };
 
   return (
-    <footer className="w-full bg-[#020202] pt-32 pb-12 overflow-hidden z-10 relative font-sans">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-24">
+    <footer className="w-full bg-[#F7F8FA] border-t border-[#E9EBEF] pt-24 pb-12 overflow-hidden z-10 relative font-sans">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col gap-20">
         
         {/* Top Editorial Section */}
-        <div className="flex flex-col items-start gap-6 max-w-[800px]">
-          <RheoleLogo className="h-[24px] w-auto opacity-90 self-start" />
-          <h2 className="text-[24px] md:text-[36px] text-white font-serif-editorial font-light leading-[1.2] tracking-tight">
+        <div className="flex flex-col items-start gap-5 max-w-[800px]">
+          <RheoleLogo className="h-[22px] w-auto opacity-95 self-start" />
+          <h2 className="text-[24px] md:text-[34px] text-[#111318] font-serif-editorial font-light leading-[1.2] tracking-tight">
             Designed to understand the world around you.
           </h2>
-          <p className="text-[16px] md:text-[18px] text-[#A0A0A0] font-light leading-relaxed max-w-[600px]">
-            Rheole is a spatial intelligence platform bridging the gap between human intent and physical reality. We build tools that make the world more legible, navigable, and connected.
+          <p className="text-[15px] md:text-[17px] text-[#666B75] font-light leading-relaxed max-w-[620px]">
+            Rheole is a spatial intelligence platform bridging the gap between human intent and physical reality. We build tools that make cities legible, navigable, and connected.
           </p>
         </div>
 
         {/* Massive 8-Column Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-6 gap-y-16 pt-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-6 gap-y-12 pt-8 border-t border-[#E9EBEF]">
           {Object.entries(footerData).map(([title, links]) => (
-            <div key={title} className="flex flex-col gap-6">
-              <h4 className="text-[12px] font-semibold text-white tracking-wide">
+            <div key={title} className="flex flex-col gap-5">
+              <h4 className="text-[12px] font-semibold text-[#111318] tracking-wider uppercase text-[11px]">
                 {title}
               </h4>
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3">
                 {links.map((link) => {
                   const route = getRoute(link);
                   return (
@@ -141,11 +142,11 @@ export default function Footer({ isGlobal = false }: { isGlobal?: boolean }) {
                     <Link 
                       href={route}
                       prefetch={false}
-                      className="group inline-flex items-center gap-1 text-[13px] text-[#8A8A8A] transition-colors duration-300 hover:text-[#F2F2F0] outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-sm"
+                      className="group inline-flex items-center gap-1 text-[13px] text-[#666B75] transition-colors duration-200 hover:text-[#111318] outline-none focus-visible:ring-2 focus-visible:ring-[#4F6EF7]/40 rounded-sm"
                     >
                       <span className="relative">
                         {link}
-                        <span className="absolute left-0 -bottom-1 w-full h-[1px] bg-[#F2F2F0] scale-x-0 origin-left transition-transform duration-300 ease-out group-hover:scale-x-100 opacity-50" />
+                        <span className="absolute left-0 -bottom-0.5 w-full h-[1px] bg-[#111318] scale-x-0 origin-left transition-transform duration-200 ease-out group-hover:scale-x-100 opacity-60" />
                       </span>
                     </Link>
                   </li>
@@ -157,51 +158,49 @@ export default function Footer({ isGlobal = false }: { isGlobal?: boolean }) {
         </div>
 
         {/* Bottom Footer Section */}
-        <div className="flex flex-col gap-8 pt-12">
+        <div className="flex flex-col gap-8 pt-8 border-t border-[#E9EBEF]">
           {/* Top of Bottom Footer: Social & Tools */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-            <div className="flex items-center gap-5 text-[#8A8A8A]">
-              {/* Social icons removed per user request */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div className="flex items-center gap-5 text-[#9297A1]">
+              <span className="text-[12px] font-medium text-[#666B75]">Spatial Intelligence for Urban Reality</span>
             </div>
             
             <div className="flex items-center gap-6">
               <div className="relative flex items-center group cursor-pointer">
-                <Globe size={16} strokeWidth={1.5} className="absolute left-0 text-[#8A8A8A] group-hover:text-white pointer-events-none transition-colors" />
-                <select className="appearance-none bg-transparent text-[13px] text-[#8A8A8A] group-hover:text-white transition-colors pl-6 pr-2 py-1 cursor-pointer outline-none border-none">
-                  <option value="in" className="bg-[#050505] text-[#8A8A8A]">English (IN)</option>
-                  <option value="us" className="bg-[#050505] text-[#8A8A8A]">English (US)</option>
-                  <option value="uk" className="bg-[#050505] text-[#8A8A8A]">English (UK)</option>
+                <Globe size={15} strokeWidth={1.5} className="absolute left-0 text-[#666B75] group-hover:text-[#111318] pointer-events-none transition-colors" />
+                <select className="appearance-none bg-transparent text-[13px] text-[#666B75] group-hover:text-[#111318] transition-colors pl-6 pr-2 py-1 cursor-pointer outline-none border-none">
+                  <option value="in" className="bg-white text-[#111318]">English (IN)</option>
+                  <option value="us" className="bg-white text-[#111318]">English (US)</option>
+                  <option value="uk" className="bg-white text-[#111318]">English (UK)</option>
                 </select>
               </div>
               <button 
                 onClick={scrollToTop}
-                className="flex items-center gap-2 text-[13px] text-[#8A8A8A] hover:text-white transition-colors group"
+                className="flex items-center gap-2 text-[13px] text-[#666B75] hover:text-[#111318] transition-colors group cursor-pointer"
               >
                 Back to top
-                <div className="w-6 h-6 rounded-full bg-white/[0.05] flex items-center justify-center group-hover:bg-white/[0.1] transition-colors">
-                  <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform" />
+                <div className="w-6 h-6 rounded-full bg-[#E9EBEF] flex items-center justify-center group-hover:bg-[#111318] group-hover:text-white transition-colors">
+                  <ArrowUp size={13} className="group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </button>
             </div>
           </div>
 
           {/* Bottom of Bottom Footer: Legal & Copyright */}
-          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 text-[12px] text-[#6A6A6A]">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 text-[12px] text-[#9297A1]">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <p>Copyright © 2026 Rheole Technologies Pvt. Ltd. All rights reserved.</p>
             </div>
             
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/privacy" prefetch={false} className="hover:text-white transition-colors">Privacy Policy</Link>
-              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#3A3A3A]" />
-              <Link href="/terms" prefetch={false} className="hover:text-white transition-colors">Terms of Use</Link>
-              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#3A3A3A]" />
-              <Link href="/terms" prefetch={false} className="hover:text-white transition-colors">Sales Policy</Link>
-              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#3A3A3A]" />
-              <Link href="/terms" prefetch={false} className="hover:text-white transition-colors">Legal</Link>
-              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#3A3A3A]" />
-              <Link href="/sitemap.xml" prefetch={false} className="hover:text-white transition-colors">Site Map</Link>
-              <span className="w-1 h-1 rounded-full bg-[#3A3A3A] ml-2" />
+              <Link href="/company/trust/privacy" prefetch={false} className="hover:text-[#111318] transition-colors">Privacy Policy</Link>
+              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#CBD0D8]" />
+              <Link href="/terms" prefetch={false} className="hover:text-[#111318] transition-colors">Terms of Use</Link>
+              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#CBD0D8]" />
+              <Link href="/founder-letter" prefetch={false} className="hover:text-[#4F6EF7] font-medium transition-colors">Founder's Letter</Link>
+              <span className="hidden lg:block w-1 h-1 rounded-full bg-[#CBD0D8]" />
+              <Link href="/sitemap.xml" prefetch={false} className="hover:text-[#111318] transition-colors">Site Map</Link>
+              <span className="w-1 h-1 rounded-full bg-[#CBD0D8] ml-1" />
               <span>Version 2.0.0</span>
             </div>
           </div>

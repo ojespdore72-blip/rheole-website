@@ -37,29 +37,29 @@ export default function CookieConsent() {
           role="dialog"
           aria-labelledby="cookie-title"
           aria-describedby="cookie-desc"
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md bg-luxury-white/95 dark:bg-luxury-black/95 backdrop-blur-md border border-brand-blue/15 dark:border-luxury-white/10 p-6 rounded-lg shadow-xl z-50 flex flex-col gap-4 font-sans text-left"
+          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md bg-white/95 backdrop-blur-md border border-[#E9EBEF] p-6 rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.08)] z-50 flex flex-col gap-4 font-sans text-left"
         >
           <div className="flex flex-col gap-1">
-            <h4 id="cookie-title" className="text-xs uppercase tracking-widest text-brand-gold font-semibold">
+            <h4 id="cookie-title" className="text-xs uppercase tracking-widest text-[#4F6EF7] font-semibold">
               Privacy Preference
             </h4>
-            <p id="cookie-desc" className="text-[11px] leading-relaxed text-brand-blue/70 dark:text-luxury-white/70">
+            <p id="cookie-desc" className="text-[12px] leading-relaxed text-[#666B75]">
               We respect your right to privacy. Rheole uses minimal cookies to optimize routing efficiency and evaluate platform performance. No tracking signals are shared with third parties.
             </p>
           </div>
 
-          <div className="flex gap-4 items-center justify-end mt-1 text-[10px] uppercase tracking-widest font-medium">
+          <div className="flex gap-4 items-center justify-end mt-1 text-[11px] uppercase tracking-widest font-medium">
             <button
               onClick={handleDecline}
               aria-label="Decline performance cookies"
-              className="text-brand-blue/70 dark:text-luxury-white/40 hover:text-brand-blue dark:hover:text-luxury-white transition-colors duration-300 py-2 px-3 focus:outline-none"
+              className="text-[#666B75] hover:text-[#111318] transition-colors py-2 px-3 focus:outline-none cursor-pointer"
             >
               Decline
             </button>
             <button
               onClick={handleAccept}
               aria-label="Accept performance cookies"
-              className="bg-brand-blue dark:bg-luxury-white text-luxury-white dark:text-luxury-black hover:bg-brand-gold dark:hover:bg-brand-gold hover:text-luxury-white dark:hover:text-luxury-white px-5 py-2.5 rounded-full transition-all duration-300 focus:outline-none"
+              className="bg-[#111318] text-white hover:bg-[#4F6EF7] px-5 py-2 rounded-full transition-all duration-200 focus:outline-none cursor-pointer"
             >
               Accept
             </button>

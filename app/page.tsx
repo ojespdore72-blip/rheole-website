@@ -6,7 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import ScrollReveal from "@/components/ScrollReveal";
 import { 
-  PlayCircle, ArrowRight, Search, Zap
+  PlayCircle, ArrowRight, Search, Zap, Compass, ShieldCheck, MapPin
 } from "lucide-react";
 
 import {
@@ -19,38 +19,53 @@ export default function Homepage() {
   const [isDemoActive, setIsDemoActive] = useState(false);
   
   // Parallax Setup
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
   });
 
   // Sticky Scroll Text Opacity for "What is Rheole"
-  const textOpacity = useTransform(scrollYProgress, [0.1, 0.2, 0.25], [0.2, 1, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0.1, 0.2, 0.25], [0.25, 1, 1]);
 
   return (
-    <div ref={containerRef} className="bg-[#080808] text-[#F2F2F0] selection:bg-[#4F6EF7]/30 selection:text-[#F2F2F0] font-sans">
+    <div ref={containerRef} className="bg-white text-[#111318] selection:bg-[#4F6EF7]/20 selection:text-[#111318] font-sans">
       
-      {/* 1. HERO (100vh) - Cinematic Map Background */}
-      <section className="relative h-[100vh] flex flex-col justify-center px-6 md:px-12 pt-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
+      {/* 1. HERO (100vh) - Clean High-End Spatial Presentation */}
+      <section className="relative min-h-[92vh] flex flex-col justify-center px-6 md:px-12 pt-28 pb-16 overflow-hidden bg-white">
+        
+        {/* Subtle Ambient Radial Light */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-[#4F6EF7] rounded-full blur-[160px] opacity-[0.05] pointer-events-none z-0" />
+        
+        {/* Subtle Map Layer */}
+        <div className="absolute inset-0 z-0 opacity-15 pointer-events-none">
           <Image 
             src="/images/home/platform.png"
             alt="Ambient Spatial Intelligence"
             fill
-            className="object-cover opacity-40 scale-105"
+            className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/50 via-transparent to-[#080808]" />
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/40 to-white" />
         </div>
 
         <div className="relative z-10 max-w-[1400px] mx-auto w-full flex flex-col items-center text-center">
+          
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F8FA] border border-[#E9EBEF] mb-8"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4F6EF7] animate-pulse" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4F6EF7]">Spatial Intelligence Layer</span>
+          </motion.div>
+
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[64px] md:text-[100px] lg:text-[140px] text-white font-serif-editorial font-light leading-[0.95] tracking-tighter mb-8"
+            transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+            className="text-[52px] sm:text-[76px] md:text-[104px] lg:text-[132px] text-[#111318] font-serif-editorial font-light leading-[0.96] tracking-tighter mb-8 max-w-[1200px]"
           >
             {heroData.headline.split('.').map((part, i) => (
               <React.Fragment key={i}>
@@ -63,59 +78,80 @@ export default function Homepage() {
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 1.2 }}
-            className="text-[24px] md:text-[40px] text-[#A0A0A0] font-light tracking-tight mb-16 max-w-[800px]"
+            transition={{ delay: 0.4, duration: 1.0 }}
+            className="text-[20px] sm:text-[26px] md:text-[32px] text-[#666B75] font-light tracking-tight mb-12 max-w-[820px] leading-snug"
           >
             {heroData.subheadline}
           </motion.p>
 
-          {/* Moved original CTAs to second section */}
-
-          {/* Added App Store / Play Store Links */}
+          {/* CTAs */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <Link 
+              href="/platform"
+              className="h-[52px] px-8 rounded-full bg-[#111318] text-white font-medium text-[15px] flex items-center justify-center hover:bg-[#4F6EF7] transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer group"
+            >
+              <span>Explore Platform</span>
+              <ArrowRight size={16} className="ml-2 transition-transform group-hover:translate-x-1" />
+            </Link>
+
+            <Link 
+              href="/founder-letter"
+              className="h-[52px] px-8 rounded-full bg-[#F7F8FA] border border-[#E9EBEF] text-[#111318] font-medium text-[15px] flex items-center justify-center hover:bg-white hover:border-[#4F6EF7]/40 hover:shadow-sm transition-all duration-200"
+            >
+              Read Founder&apos;s Letter
+            </Link>
+          </motion.div>
+
+          {/* App Store / Play Store Links */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1, duration: 0.8 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-12"
           >
             <Link 
               href="#"
-              className="flex items-center gap-4 bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-colors rounded-xl px-5 py-2.5"
+              className="flex items-center gap-3 bg-[#F7F8FA] border border-[#E9EBEF] hover:bg-white hover:border-[#CBD0D8] transition-all rounded-xl px-4 py-2"
             >
-              <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-5 h-5 text-[#111318]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.19 2.31-.88 3.5-.8 1.96.15 3.32 1 4.14 2.54-3.41 2.05-2.88 6.09.28 7.35-.78 1.92-1.92 3.65-2.98 3.08zm-4.71-13.4c.16-2.22 1.76-4.04 3.73-4.32.39 2.51-1.63 4.38-3.73 4.32z"/>
               </svg>
               <div className="flex flex-col text-left">
-                <span className="text-[9px] text-white/70 uppercase font-medium">Download on the</span>
-                <span className="text-[15px] text-white font-semibold leading-none mt-0.5">App Store</span>
+                <span className="text-[8px] text-[#9297A1] uppercase font-semibold tracking-wider">Download on</span>
+                <span className="text-[13px] text-[#111318] font-semibold leading-none mt-0.5">App Store</span>
               </div>
             </Link>
             <Link 
               href="#"
-              className="flex items-center gap-4 bg-white/[0.05] border border-white/[0.1] hover:bg-white/[0.1] transition-colors rounded-xl px-5 py-2.5"
+              className="flex items-center gap-3 bg-[#F7F8FA] border border-[#E9EBEF] hover:bg-white hover:border-[#CBD0D8] transition-all rounded-xl px-4 py-2"
             >
-              <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="w-5 h-5 text-[#111318]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M3.7,2.5C3.3,2.9,3,3.6,3,4.6v14.9c0,1,0.3,1.7,0.7,2.1l0.1,0.1l8.3-8.3v-0.2L3.8,2.4L3.7,2.5z"/>
                 <path d="M14.9,9.2l-2.7,2.7v0.2l2.7,2.7l0.1-0.1l3.2-1.8c0.9-0.5,0.9-1.4,0-1.9l-3.2-1.8L14.9,9.2z"/>
                 <path d="M12.2,12l-8.4,8.4l8.4-4.8L12.2,12z"/>
                 <path d="M3.8,2.4L12.2,12l0-3.6L3.8,2.4z"/>
               </svg>
               <div className="flex flex-col text-left">
-                <span className="text-[9px] text-white/70 uppercase font-medium">Get it on</span>
-                <span className="text-[15px] text-white font-semibold leading-none mt-0.5">Google Play</span>
+                <span className="text-[8px] text-[#9297A1] uppercase font-semibold tracking-wider">Get it on</span>
+                <span className="text-[13px] text-[#111318] font-semibold leading-none mt-0.5">Google Play</span>
               </div>
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. WHAT IS RHEOLE? (Sticky Scroll Reveal) */}
-      <section className="min-h-[100vh] flex flex-col justify-center py-32 px-6 md:px-12 bg-black relative">
+      {/* 2. WHAT IS RHEOLE? (Sticky Scroll Narrative) */}
+      <section className="min-h-[100vh] flex flex-col justify-center py-32 px-6 md:px-12 bg-[#F7F8FA] border-y border-[#E9EBEF] relative">
         <div className="max-w-[1200px] mx-auto text-center sticky top-1/4">
           <motion.div style={{ opacity: textOpacity }}>
             {whatIsRheoleData.map((line, i) => (
-              <p key={i} className={`text-[32px] md:text-[64px] font-serif-editorial font-light leading-[1.1] mb-6 ${
-                i >= 5 ? "text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]" : "text-[#333]"
+              <p key={i} className={`text-[30px] md:text-[54px] font-serif-editorial font-light leading-[1.15] mb-6 ${
+                i >= 5 ? "text-[#111318] font-normal" : "text-[#9297A1]"
               }`}>
                 {line}
               </p>
@@ -124,52 +160,58 @@ export default function Homepage() {
 
           <motion.div 
             style={{ opacity: textOpacity }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-16 backdrop-blur-md p-2 rounded-full bg-white/[0.02] border border-white/[0.05] max-w-fit mx-auto"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-14 p-2 rounded-full bg-white border border-[#E9EBEF] shadow-sm max-w-fit mx-auto"
           >
             <Link 
               href={heroData.ctaPrimary.link}
-              className="h-[56px] px-8 rounded-full bg-white text-black font-medium text-[16px] flex items-center justify-center hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]"
+              className="h-[48px] px-8 rounded-full bg-[#111318] text-white font-medium text-[14px] flex items-center justify-center hover:bg-[#4F6EF7] transition-colors"
             >
               {heroData.ctaPrimary.label}
             </Link>
-            <button className="h-[56px] px-8 rounded-full bg-transparent text-white font-medium text-[16px] flex items-center justify-center gap-3 hover:bg-white/[0.05] transition-colors group">
-              <PlayCircle className="w-5 h-5 text-[#A0A0A0] group-hover:text-white transition-colors" />
-              {heroData.ctaSecondary.label}
-            </button>
+            <Link
+              href="/company/about/about-us"
+              className="h-[48px] px-6 rounded-full bg-transparent text-[#666B75] hover:text-[#111318] font-medium text-[14px] flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Learn our story</span>
+              <ArrowRight size={14} />
+            </Link>
           </motion.div>
         </div>
+        
         {/* Spacer for sticky scroll */}
-        <div className="h-[50vh]" />
+        <div className="h-[40vh]" />
       </section>
 
-      {/* 3. EXPERIENCE RHEOLE (Glassmorphism Spatial UI) */}
-      <section className="min-h-[100vh] flex flex-col justify-center px-6 md:px-12 bg-[#080808] relative overflow-hidden">
-        {/* Deep ambient glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#4F6EF7]/10 rounded-full blur-[150px] pointer-events-none" />
-        
-        <div className="max-w-[1200px] mx-auto w-full relative z-10 flex flex-col items-center text-center py-32">
+      {/* 3. EXPERIENCE RHEOLE (Spatial Interactive Demo) */}
+      <section className="min-h-[90vh] flex flex-col justify-center px-6 md:px-12 bg-white relative overflow-hidden py-28">
+        <div className="max-w-[1200px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
           <ScrollReveal>
-            <h2 className="text-[40px] md:text-[80px] font-serif-editorial font-light text-white mb-24 drop-shadow-2xl">{experienceData.title}</h2>
+            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#4F6EF7] font-semibold mb-4">
+              Contextual Demonstration
+            </div>
+            <h2 className="text-[36px] md:text-[64px] font-serif-editorial font-light text-[#111318] mb-16 leading-tight max-w-[900px]">
+              {experienceData.title}
+            </h2>
           </ScrollReveal>
 
           <div className="relative w-full max-w-[700px] flex justify-center">
             <button 
               onClick={() => setIsDemoActive(!isDemoActive)}
-              className={`relative z-20 w-[90%] md:w-[600px] p-6 md:p-8 rounded-[40px] flex items-center justify-between transition-all duration-700 backdrop-blur-3xl ${
+              className={`relative z-20 w-[92%] md:w-[600px] p-6 md:p-7 rounded-[28px] flex items-center justify-between transition-all duration-300 border cursor-pointer ${
                 isDemoActive 
-                  ? "bg-white/[0.05] border border-white/[0.2] shadow-[0_30px_100px_-20px_rgba(79,110,247,0.4)] translate-y-[-20px]" 
-                  : "bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] hover:bg-white/[0.04]"
+                  ? "bg-white border-[#4F6EF7] shadow-[0_20px_50px_rgba(79,110,247,0.15)] translate-y-[-10px]" 
+                  : "bg-[#F7F8FA] border-[#E9EBEF] hover:border-[#CBD0D8] hover:bg-white"
               }`}
             >
-              <div className="flex items-center gap-6">
-                <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 ${isDemoActive ? "bg-[#4F6EF7] shadow-[0_0_30px_-5px_rgba(79,110,247,0.8)]" : "bg-black border border-white/[0.1]"}`}>
-                  <Search className={`w-6 h-6 ${isDemoActive ? "text-white" : "text-[#A0A0A0]"}`} />
+              <div className="flex items-center gap-5">
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${isDemoActive ? "bg-[#4F6EF7] text-white" : "bg-white border border-[#E9EBEF] text-[#666B75]"}`}>
+                  <Search className="w-5 h-5" />
                 </div>
-                <span className={`text-[28px] md:text-[40px] font-light tracking-tight ${isDemoActive ? "text-white" : "text-[#8A8A8A]"}`}>
+                <span className={`text-[22px] md:text-[30px] font-light tracking-tight ${isDemoActive ? "text-[#111318]" : "text-[#666B75]"}`}>
                   &quot;{experienceData.trigger}&quot;
                 </span>
               </div>
-              <Zap className={`w-8 h-8 transition-all duration-500 ${isDemoActive ? "text-[#4F6EF7] opacity-100 scale-110" : "text-white/[0.2] opacity-50"}`} />
+              <Zap className={`w-6 h-6 transition-all duration-300 ${isDemoActive ? "text-[#4F6EF7] scale-110" : "text-[#9297A1]"}`} />
             </button>
 
             {/* Spatial Floating Responses */}
@@ -178,10 +220,10 @@ export default function Homepage() {
                 <>
                   {experienceData.responses.map((res, i) => {
                     const positions = [
-                      { x: -300, y: 100, delay: 0.1 },
-                      { x: 300, y: 120, delay: 0.2 },
-                      { x: -200, y: -120, delay: 0.3 },
-                      { x: 250, y: -100, delay: 0.4 }
+                      { x: -280, y: 80, delay: 0.1 },
+                      { x: 280, y: 90, delay: 0.15 },
+                      { x: -180, y: -100, delay: 0.2 },
+                      { x: 220, y: -80, delay: 0.25 }
                     ];
                     return (
                       <motion.div 
@@ -189,11 +231,11 @@ export default function Homepage() {
                         initial={{ opacity: 0, scale: 0.8, x: 0, y: 0 }}
                         animate={{ opacity: 1, scale: 1, x: positions[i].x, y: positions[i].y }}
                         exit={{ opacity: 0, scale: 0.8, x: 0, y: 0 }}
-                        transition={{ delay: positions[i].delay, duration: 0.8, type: "spring", bounce: 0.4 }}
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-6 rounded-[32px] bg-black/60 backdrop-blur-2xl border border-white/[0.1] shadow-2xl z-10 w-[240px]"
+                        transition={{ delay: positions[i].delay, duration: 0.5, type: "spring", bounce: 0.3 }}
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-5 rounded-[22px] bg-white/95 backdrop-blur-xl border border-[#E9EBEF] shadow-[0_16px_36px_rgba(0,0,0,0.08)] z-10 w-[220px] text-left"
                       >
-                        <span className="block text-[11px] uppercase tracking-[0.2em] text-[#8A8A8A] font-medium mb-2">{res.label}</span>
-                        <span className="block text-[20px] text-white font-light">{res.value}</span>
+                        <span className="block text-[10px] uppercase tracking-[0.2em] text-[#4F6EF7] font-semibold mb-1">{res.label}</span>
+                        <span className="block text-[17px] text-[#111318] font-medium leading-snug">{res.value}</span>
                       </motion.div>
                     );
                   })}
@@ -204,101 +246,100 @@ export default function Homepage() {
         </div>
       </section>
 
-      {/* 4. PLATFORM PREVIEW (80vh) */}
-      <section className="h-[80vh] flex flex-col justify-center px-6 md:px-12 relative overflow-hidden group">
-        <div className="absolute inset-0 z-0">
-          <Image src="/images/home/platform.png" alt="Platform Visual" fill className="object-cover opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-1000" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-        </div>
-        <div className="max-w-[1200px] mx-auto w-full relative z-10">
+      {/* 4. PLATFORM PILLAR PREVIEW */}
+      <section className="py-28 px-6 md:px-12 bg-[#F7F8FA] border-t border-[#E9EBEF]">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal>
-            <h2 className="text-[12px] uppercase tracking-[0.2em] text-[#4F6EF7] font-medium mb-6">{platformPreviewData.headline}</h2>
-            <h3 className="text-[48px] md:text-[80px] font-serif-editorial font-light text-white leading-tight mb-8">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-[#4F6EF7] font-semibold block mb-4">
+              {platformPreviewData.headline}
+            </span>
+            <h3 className="text-[36px] md:text-[54px] font-serif-editorial font-light text-[#111318] leading-[1.15] mb-6">
               {platformPreviewData.subheadline}
             </h3>
-            <p className="text-[20px] md:text-[24px] text-[#A0A0A0] font-light leading-relaxed mb-12 max-w-[600px]">
+            <p className="text-[17px] md:text-[19px] text-[#666B75] font-light leading-relaxed mb-8">
               {platformPreviewData.description}
             </p>
             <Link 
               href={platformPreviewData.cta.link}
-              className="inline-flex items-center gap-3 h-[64px] px-10 rounded-full bg-white text-black font-medium text-[16px] hover:scale-105 transition-transform duration-300"
+              className="inline-flex items-center gap-3 h-[52px] px-8 rounded-full bg-[#111318] text-white font-medium text-[15px] hover:bg-[#4F6EF7] transition-all duration-200 shadow-sm group"
             >
-              {platformPreviewData.cta.label} <ArrowRight className="w-5 h-5" />
+              <span>{platformPreviewData.cta.label}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </ScrollReveal>
+
+          <div className="relative h-[360px] md:h-[480px] rounded-3xl overflow-hidden border border-[#E9EBEF] shadow-lg bg-white">
+            <Image 
+              src="/images/home/platform.png" 
+              alt="Platform Visual" 
+              fill 
+              className="object-cover opacity-90 hover:scale-105 transition-all duration-700" 
+            />
+          </div>
         </div>
       </section>
 
-      {/* 5. TECHNOLOGY PREVIEW (80vh) */}
-      <section className="h-[80vh] flex flex-col justify-center px-6 md:px-12 relative overflow-hidden group">
-        <div className="absolute inset-0 z-0">
-          <Image src="/images/home/technology.png" alt="Technology Visual" fill className="object-cover opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-1000" />
-          <div className="absolute inset-0 bg-gradient-to-l from-black via-black/80 to-transparent" />
-        </div>
-        <div className="max-w-[1200px] mx-auto w-full relative z-10 flex justify-end text-right">
-          <ScrollReveal className="max-w-[600px] flex flex-col items-end">
-            <h2 className="text-[12px] uppercase tracking-[0.2em] text-[#A0A0A0] font-medium mb-6">{technologyPreviewData.headline}</h2>
-            <h3 className="text-[48px] md:text-[80px] font-serif-editorial font-light text-white leading-tight mb-8">
+      {/* 5. TECHNOLOGY PILLAR PREVIEW */}
+      <section className="py-28 px-6 md:px-12 bg-white">
+        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="relative h-[360px] md:h-[480px] rounded-3xl overflow-hidden border border-[#E9EBEF] shadow-lg bg-[#F7F8FA] order-2 lg:order-1">
+            <Image 
+              src="/images/home/technology.png" 
+              alt="Technology Visual" 
+              fill 
+              className="object-cover opacity-90 hover:scale-105 transition-all duration-700" 
+            />
+          </div>
+
+          <ScrollReveal className="order-1 lg:order-2">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-[#4F6EF7] font-semibold block mb-4">
+              {technologyPreviewData.headline}
+            </span>
+            <h3 className="text-[36px] md:text-[54px] font-serif-editorial font-light text-[#111318] leading-[1.15] mb-6">
               {technologyPreviewData.subheadline}
             </h3>
-            <p className="text-[20px] md:text-[24px] text-[#A0A0A0] font-light leading-relaxed mb-12">
+            <p className="text-[17px] md:text-[19px] text-[#666B75] font-light leading-relaxed mb-8">
               {technologyPreviewData.description}
             </p>
             <Link 
               href={technologyPreviewData.cta.link}
-              className="inline-flex items-center gap-3 h-[64px] px-10 rounded-full bg-black/50 backdrop-blur-xl border border-white/[0.2] text-white font-medium text-[16px] hover:bg-white/[0.1] transition-colors"
+              className="inline-flex items-center gap-3 h-[52px] px-8 rounded-full border border-[#CBD0D8] bg-white text-[#111318] font-medium text-[15px] hover:border-[#4F6EF7] hover:text-[#4F6EF7] transition-all duration-200 shadow-sm group"
             >
-              {technologyPreviewData.cta.label} <ArrowRight className="w-5 h-5 text-[#A0A0A0]" />
+              <span>{technologyPreviewData.cta.label}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 6. RESEARCH & TRUST PREVIEW (80vh) */}
-      <section className="h-[80vh] flex flex-col justify-center px-6 md:px-12 relative overflow-hidden group border-y border-white/[0.05]">
-        <div className="absolute inset-0 z-0">
-          <Image src="/images/home/research.png" alt="Research Visual" fill className="object-cover opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-1000" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black" />
-        </div>
-        <div className="max-w-[1200px] mx-auto w-full relative z-10 flex flex-col items-center text-center">
+      {/* 6. FINAL CALL TO ACTION */}
+      <section className="py-32 px-6 md:px-12 text-center bg-[#F7F8FA] border-t border-[#E9EBEF] relative overflow-hidden">
+        <div className="max-w-[1000px] mx-auto relative z-10">
           <ScrollReveal>
-            <h2 className="text-[12px] uppercase tracking-[0.2em] text-[#4F6EF7] font-medium mb-6">{researchTrustPreviewData.headline}</h2>
-            <h3 className="text-[48px] md:text-[80px] font-serif-editorial font-light text-white leading-tight mb-8">
-              {researchTrustPreviewData.subheadline}
-            </h3>
-            <p className="text-[20px] md:text-[24px] text-[#A0A0A0] font-light leading-relaxed mb-12 max-w-[800px] mx-auto">
-              {researchTrustPreviewData.description}
-            </p>
-            <Link 
-              href={researchTrustPreviewData.cta.link}
-              className="inline-flex items-center gap-3 h-[64px] px-10 rounded-full bg-white text-black font-medium text-[16px] hover:scale-105 transition-transform duration-300"
-            >
-              {researchTrustPreviewData.cta.label} <ArrowRight className="w-5 h-5" />
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* 7. FINAL CTA (80vh) */}
-      <section className="h-[80vh] flex flex-col justify-center px-6 md:px-12 text-center relative overflow-hidden bg-black">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-[#4F6EF7]/5 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03]" />
-
-        <ScrollReveal>
-          <div className="max-w-[1200px] mx-auto relative z-10">
-            <h2 className="text-[48px] md:text-[100px] font-serif-editorial font-light text-white leading-[1.05] mb-12 tracking-tight">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-[#4F6EF7] font-semibold block mb-4">
+              Begin Exploration
+            </span>
+            <h2 className="text-[40px] md:text-[76px] font-serif-editorial font-light text-[#111318] leading-[1.08] mb-8 tracking-tight">
               {finalCtaData.headline}<br />
-              <span className="text-[#6A6A6A]">{finalCtaData.highlight}</span>
+              <span className="text-[#666B75]">{finalCtaData.highlight}</span>
             </h2>
             
-            <Link 
-              href={finalCtaData.cta.link}
-              className="mt-8 inline-flex items-center justify-center h-[72px] px-14 rounded-full bg-white text-black font-medium text-[18px] hover:scale-105 transition-transform duration-300 shadow-[0_0_50px_-10px_rgba(255,255,255,0.4)]"
-            >
-              {finalCtaData.cta.label}
-            </Link>
-          </div>
-        </ScrollReveal>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+              <Link 
+                href={finalCtaData.cta.link}
+                className="inline-flex items-center justify-center h-[56px] px-10 rounded-full bg-[#111318] text-white font-medium text-[16px] hover:bg-[#4F6EF7] transition-all duration-200 shadow-md"
+              >
+                {finalCtaData.cta.label}
+              </Link>
+              <Link 
+                href="/founder-letter"
+                className="inline-flex items-center justify-center h-[56px] px-8 rounded-full bg-white border border-[#E9EBEF] text-[#111318] font-medium text-[16px] hover:border-[#4F6EF7]/40 transition-all duration-200"
+              >
+                Read Founder&apos;s Letter
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
       </section>
 
     </div>
